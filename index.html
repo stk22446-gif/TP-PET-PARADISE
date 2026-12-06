@@ -3,13 +3,12 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>TP PET PARADISE — A World Full of Life</title>
+    <title>TP PET PARADISE — Online Pet &amp; Aquatics Store</title>
     <meta
       name="description"
-      content="TP PET PARADISE — A World of Pets & Aquatics. Aquarium fish, dry fish food, fish bowls, Indian glass tanks, birds, small pets, cages, and direct WhatsApp ordering."
+      content="Shop 25 aquarium fish varieties, 10 dry fish foods, fish bowls, Indian glass tanks, birds, small pets, and bird cages at TP PET PARADISE with direct WhatsApp ordering."
     />
     <link rel="icon" type="image/svg+xml" href="/assets/icons/favicon.svg" />
-    <link rel="preload" as="image" href="/assets/images/hero-aquarium.jpg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -19,252 +18,309 @@
     <link rel="stylesheet" href="/style.css" />
   </head>
   <body>
-    <!-- Wavy Forest-Green Header -->
-    <div class="site-header-wrap">
-      <header class="site-header">
-        <div class="container site-header__inner">
-          <a href="/" class="brand-mark" aria-label="TP PET PARADISE Home">
-            <img
-              src="/assets/icons/logo.svg"
-              alt="TP PET PARADISE Logo"
-              class="brand-mark__logo"
-              width="36"
-              height="36"
-            />
-            <span class="brand-mark__text">
-              <span class="brand-mark__name">TP PET PARADISE</span>
-              <span class="brand-mark__tag">A World of Pets &amp; Aquatics</span>
-            </span>
-          </a>
+    <!-- Top Announcement Bar -->
+    <div class="announcement-bar">
+      <div class="container announcement-bar__inner">
+        <p class="announcement-bar__text" data-announcement-text>
+          In-store pickup &amp; direct WhatsApp ordering for Aquatics, Birds, Small Pets &amp; Habitats.
+        </p>
+        <a href="/contact" class="announcement-bar__link" data-whatsapp-direct>
+          Order on WhatsApp <span aria-hidden="true">→</span>
+        </a>
+      </div>
+    </div>
 
-          <nav class="primary-nav" aria-label="Main navigation">
+    <!-- Multi-Level E-Commerce Header -->
+    <header class="site-header">
+      <div class="container header-main">
+        <a href="/" class="brand-mark" aria-label="TP PET PARADISE Home">
+          <img
+            src="/assets/icons/logo.svg"
+            alt="TP PET PARADISE Logo"
+            class="brand-mark__logo"
+            width="36"
+            height="36"
+          />
+          <span class="brand-mark__text">
+            <span class="brand-mark__name">TP PET PARADISE</span>
+            <span class="brand-mark__tag">A World of Pets &amp; Aquatics</span>
+          </span>
+        </a>
+
+        <div class="header-search">
+          <form class="header-search__form" id="tp-header-search-form" role="search">
+            <label for="tp-header-search-input" class="sr-only">Search pets, fish, tanks, birds, or cages</label>
+            <input
+              type="search"
+              id="tp-header-search-input"
+              class="header-search__input"
+              placeholder="Search aquarium fish, dry food, bowls, tanks, birds, cages..."
+              autocomplete="off"
+            />
+            <button type="submit" class="header-search__btn">Search</button>
+          </form>
+          <div id="tp-search-suggestions" class="search-suggestions" role="listbox" aria-label="Search suggestions"></div>
+        </div>
+
+        <div class="header-actions">
+          <button type="button" class="cart-trigger" data-open-cart aria-label="Open shopping cart">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" />
+              <line x1="3" y1="6" x2="21" y2="6" />
+              <path d="M16 10a4 4 0 0 1-8 0" />
+            </svg>
+            <span class="cart-trigger__label">Cart</span>
+            <span class="cart-trigger__badge is-empty" data-cart-count>0</span>
+          </button>
+
+          <button
+            type="button"
+            class="mobile-menu-btn"
+            id="tp-mobile-menu-btn"
+            aria-expanded="false"
+            aria-controls="tp-mobile-nav"
+            aria-label="Toggle navigation menu"
+          >
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <line x1="3" y1="6" x2="21" y2="6" />
+              <line x1="3" y1="12" x2="21" y2="12" />
+              <line x1="3" y1="18" x2="21" y2="18" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="header-nav-bar">
+        <div class="container">
+          <nav class="primary-nav" aria-label="Category navigation">
             <a href="/" class="primary-nav__link is-active">Home</a>
-            <a href="/products" class="primary-nav__link">Shop</a>
             <a href="/products/aquarium-fish" class="primary-nav__link" data-nav-category="aquarium-fish">Aquarium &amp; Fish</a>
             <a href="/products/birds" class="primary-nav__link" data-nav-category="birds">Birds</a>
             <a href="/products/small-pets" class="primary-nav__link" data-nav-category="small-pets">Small Pets</a>
+            <a href="/products/cages-accessories" class="primary-nav__link" data-nav-category="cages-accessories">Cages &amp; Accessories</a>
+            <a href="/products" class="primary-nav__link">All Products</a>
             <a href="/about" class="primary-nav__link">About Us</a>
             <a href="/contact" class="primary-nav__link">Contact</a>
           </nav>
-
-          <div class="header-actions">
-            <a href="/products#tp-search-input" class="header-icon-btn" aria-label="Search products">
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <circle cx="11" cy="11" r="8" />
-                <line x1="21" y1="21" x2="16.65" y2="16.65" />
-              </svg>
-            </a>
-
-            <button type="button" class="cart-trigger" data-open-cart aria-label="Open shopping cart">
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" />
-                <line x1="3" y1="6" x2="21" y2="6" />
-                <path d="M16 10a4 4 0 0 1-8 0" />
-              </svg>
-              <span class="cart-trigger__label">Cart</span>
-              <span class="cart-trigger__badge is-empty" data-cart-count>0</span>
-            </button>
-
-            <button
-              type="button"
-              class="mobile-menu-btn"
-              id="tp-mobile-menu-btn"
-              aria-expanded="false"
-              aria-controls="tp-mobile-nav"
-              aria-label="Toggle navigation menu"
-            >
-              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-                <line x1="3" y1="6" x2="21" y2="6" />
-                <line x1="3" y1="12" x2="21" y2="12" />
-                <line x1="3" y1="18" x2="21" y2="18" />
-              </svg>
-            </button>
-          </div>
         </div>
+      </div>
 
-        <nav id="tp-mobile-nav" class="mobile-nav-panel" aria-label="Mobile navigation">
-          <ul class="mobile-nav-panel__list">
-            <li><a href="/" class="mobile-nav-panel__link is-active">Home</a></li>
-            <li><a href="/products" class="mobile-nav-panel__link">Shop All Products</a></li>
-            <li><a href="/products/aquarium-fish" class="mobile-nav-panel__link">Aquarium &amp; Fish</a></li>
-            <li><a href="/products/birds" class="mobile-nav-panel__link">Birds</a></li>
-            <li><a href="/products/small-pets" class="mobile-nav-panel__link">Small Pets</a></li>
-            <li><a href="/products/cages-accessories" class="mobile-nav-panel__link">Cages &amp; Accessories</a></li>
-            <li><a href="/about" class="mobile-nav-panel__link">About Us</a></li>
-            <li><a href="/contact" class="mobile-nav-panel__link">Contact</a></li>
-          </ul>
-        </nav>
-      </header>
-
-      <svg class="header-wave" viewBox="0 0 1440 28" preserveAspectRatio="none" aria-hidden="true">
-        <path d="M0,0 L1440,0 L1440,8 C1260,26 1080,2 900,14 C720,26 540,4 360,16 C180,28 90,8 0,14 Z" />
-      </svg>
-    </div>
+      <nav id="tp-mobile-nav" class="mobile-nav-panel" aria-label="Mobile navigation">
+        <ul class="mobile-nav-panel__list">
+          <li><a href="/" class="mobile-nav-panel__link is-active">Home</a></li>
+          <li><a href="/products/aquarium-fish" class="mobile-nav-panel__link">Aquarium &amp; Fish</a></li>
+          <li><a href="/products/birds" class="mobile-nav-panel__link">Birds</a></li>
+          <li><a href="/products/small-pets" class="mobile-nav-panel__link">Small Pets</a></li>
+          <li><a href="/products/cages-accessories" class="mobile-nav-panel__link">Cages &amp; Accessories</a></li>
+          <li><a href="/products" class="mobile-nav-panel__link">All Products</a></li>
+          <li><a href="/about" class="mobile-nav-panel__link">About Us</a></li>
+          <li><a href="/contact" class="mobile-nav-panel__link">Contact</a></li>
+        </ul>
+      </nav>
+    </header>
 
     <main>
-      <!-- Hero Section (Warm Cream + Balanced Pet & Aquarium Visual) -->
+      <!-- Section 1: Impactful Split-Layout Hero -->
       <section class="hero">
         <div class="container hero__grid">
-          <div>
-            <span class="hero__eyebrow">TP PET PARADISE · Pets &amp; Aquatics</span>
-            <h1 class="hero__title">A WORLD <span>FULL OF LIFE.</span></h1>
+          <div class="hero__content">
+            <span class="eyebrow">TP PET PARADISE · A World of Pets &amp; Aquatics</span>
+            <h1 class="hero__title">A WORLD FULL OF LIFE.</h1>
             <p class="hero__lead">
-              Discover everything your beloved pets need, all in one place.
+              Freshwater aquarium fish, Indian glass tanks, dry fish foods, hand-tamed birds, small pets, and enclosures — curated for healthy habitats.
             </p>
             <div class="hero__actions">
-              <a href="#categories" class="btn btn--primary">Explore Our Collection</a>
-              <a href="/products" class="btn btn--secondary">Shop Now →</a>
+              <a href="/products" class="btn btn--primary">Shop All Products</a>
+              <a href="#categories" class="btn btn--secondary">Explore Departments</a>
             </div>
-
-            <div class="hero__highlights">
-              <div class="hero__highlight">
-                <span class="hero__highlight-icon" aria-hidden="true">
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-                </span>
-                <span>Quality Pet Products</span>
-              </div>
-              <div class="hero__highlight">
-                <span class="hero__highlight-icon" aria-hidden="true">
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12l2.5 2.5L16 9"/></svg>
-                </span>
-                <span>Products for Every Pet</span>
-              </div>
-              <div class="hero__highlight">
-                <span class="hero__highlight-icon" aria-hidden="true">
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
-                </span>
-                <span>Friendly Shopping Experience</span>
-              </div>
+            <div class="hero__quick-links" aria-label="Quick department links">
+              <a href="/products/aquarium-fish" class="hero__quick-link">Aquarium &amp; Fish <span>51</span></a>
+              <a href="/products/birds" class="hero__quick-link">Birds <span>9</span></a>
+              <a href="/products/small-pets" class="hero__quick-link">Small Pets <span>4</span></a>
+              <a href="/products/cages-accessories" class="hero__quick-link">Cages &amp; Accessories <span>11</span></a>
             </div>
           </div>
 
-          <div class="hero__visual">
-            <img
-              src="/assets/images/hero-aquarium.jpg"
-              alt="Planted freshwater aquarium with tropical fish at TP PET PARADISE"
-              class="hero__main-img"
-            />
-            <div class="hero__inset-row">
-              <a href="/products/birds" class="hero__inset-card">
-                <img src="/assets/images/cat-birds.jpg" alt="Budgies and cockatiels" />
-                <div>
-                  <strong>Companion Birds</strong>
-                  <span>Budgies, cockatiels &amp; conures</span>
-                </div>
-              </a>
-              <a href="/products/small-pets" class="hero__inset-card">
-                <img src="/assets/images/cat-small-pets.jpg" alt="Domestic rabbit with fresh hay" />
-                <div>
-                  <strong>Small Pets &amp; Cages</strong>
-                  <span>Rabbits, hamsters &amp; habitats</span>
-                </div>
-              </a>
+          <div class="hero__media">
+            <div class="hero__media-primary">
+              <img
+                src="/assets/images/hero-aquarium.jpg"
+                alt="Planted freshwater aquarium with tropical fish at TP PET PARADISE"
+                class="hero__img-main"
+              />
+            </div>
+            <div class="hero__media-secondary">
+              <img src="/assets/images/cat-birds.jpg" alt="Budgies and cockatiels at TP PET PARADISE" />
+              <img src="/assets/images/cat-small-pets.jpg" alt="Domestic rabbit with fresh hay" />
             </div>
           </div>
         </div>
       </section>
 
-      <!-- Explore Our Pet World (4 Category Cards) -->
-      <section class="section" id="categories" aria-labelledby="categories-heading">
-        <div class="container">
-          <div class="section-heading-center">
-            <h2 id="categories-heading" class="section-title">Explore Our <span>Pet World</span></h2>
-            <p class="section-subtitle">
-              Browse dedicated collections across aquatics, companion birds, small pets, and species-sized cages.
-            </p>
-          </div>
-
-          <div id="tp-home-categories" class="category-grid"></div>
-        </div>
-      </section>
-
-      <!-- Popular Picks (Individual Product Cards) -->
-      <section class="section section--beige" id="popular" aria-labelledby="popular-heading">
+      <!-- Section 2: Editorial Category Showcase -->
+      <section class="section section--white" id="categories" aria-labelledby="categories-heading">
         <div class="container">
           <div class="section-header-split">
             <div>
-              <h2 id="popular-heading" class="section-title">Popular <span>Picks</span></h2>
+              <span class="eyebrow">Shop by Department</span>
+              <h2 id="categories-heading" class="section-title">Explore Every Habitat</h2>
             </div>
-            <a href="/products" class="text-link">View All →</a>
+            <a href="/products" class="text-link">View All 75 Products →</a>
           </div>
 
-          <div id="tp-featured-products" class="product-grid"></div>
+          <div id="tp-home-categories" class="category-mosaic"></div>
         </div>
       </section>
 
-      <!-- Wide Promotional Banner -->
-      <section class="section" aria-label="Store Highlight">
+      <!-- Section 3: Featured Collections -->
+      <section class="section section--beige" id="collections" aria-labelledby="collections-heading">
         <div class="container">
-          <div class="promo-banner">
-            <div class="promo-banner__content">
-              <span class="promo-banner__eyebrow" id="tp-promo-eyebrow">TP PET PARADISE</span>
-              <h2 class="promo-banner__title" id="tp-promo-title">
-                Everything Your Pets Need, All in One Place.
-              </h2>
-              <p class="promo-banner__text" id="tp-promo-text">
-                Explore 25 aquarium fish varieties, 10 dry fish foods, fish bowls, Indian glass tanks, birds, small pets, and bird cages — ready for quick WhatsApp order confirmation.
-              </p>
-              <div class="promo-banner__actions">
-                <a href="/products" class="btn btn--ivory" id="tp-promo-cta">Shop All Products</a>
-                <a href="/contact" class="btn btn--olive" data-whatsapp-direct>Order on WhatsApp</a>
+          <div class="section-header-split">
+            <div>
+              <span class="eyebrow">Curated Highlights</span>
+              <h2 id="collections-heading" class="section-title">Featured Collections</h2>
+            </div>
+            <a href="/products/aquarium-fish" class="text-link">Browse Aquatics →</a>
+          </div>
+
+          <div id="tp-featured-collections" class="featured-grid"></div>
+        </div>
+      </section>
+
+      <!-- Section 4: Editorial Brand Story -->
+      <section class="section section--white" id="story" aria-labelledby="story-heading">
+        <div class="container editorial-story">
+          <figure class="editorial-story__media">
+            <img
+              src="/assets/images/about-store.jpg"
+              alt="Inside TP PET PARADISE showing planted glass aquariums and natural shelving"
+              loading="lazy"
+            />
+            <figcaption class="editorial-story__caption">
+              TP PET PARADISE · Aquatics, Avian &amp; Small Companion Specialists
+            </figcaption>
+          </figure>
+
+          <div class="editorial-story__body">
+            <span class="eyebrow">Our Philosophy</span>
+            <h2 id="story-heading" class="section-title">Healthy animals begin with honest habitats.</h2>
+            <p class="editorial-story__lead">
+              Every setup starts with the right environment. Whether you are cycling a 24×12 Indian glass tank, selecting a hand-tamed cockatiel, or choosing dry fish food, we list each variety and size individually so you know exactly what you are ordering.
+            </p>
+
+            <div class="editorial-pillars">
+              <div class="editorial-pillar">
+                <span class="editorial-pillar__num">01</span>
+                <div>
+                  <h3>Individual Size &amp; Variety Clarity</h3>
+                  <p>25 fish varieties, 10 dry foods, 4 bowl sizes, 3 tank dimensions, and 3 bird cage sizes listed separately.</p>
+                </div>
+              </div>
+              <div class="editorial-pillar">
+                <span class="editorial-pillar__num">02</span>
+                <div>
+                  <h3>Balanced Multi-Species Store</h3>
+                  <p>Freshwater aquatics, hardware, companion &amp; tamed birds, small pets, and durable enclosures under one roof.</p>
+                </div>
+              </div>
+              <div class="editorial-pillar">
+                <span class="editorial-pillar__num">03</span>
+                <div>
+                  <h3>Direct WhatsApp Confirmation</h3>
+                  <p>Build your cart online and send a formatted item list to verify live store availability before pickup.</p>
+                </div>
               </div>
             </div>
-            <div class="promo-banner__media">
-              <img
-                src="/assets/images/about-store.jpg"
-                alt="Inside TP PET PARADISE with planted aquariums and pet care supplies"
-                loading="lazy"
-              />
+
+            <div class="editorial-story__actions">
+              <a href="/about" class="btn btn--primary btn--sm">Read Our Story</a>
+              <a href="/contact" class="btn btn--secondary btn--sm" data-whatsapp-direct>Message Store Desk</a>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- Why Shop With Us (4 Compact Benefits) -->
-      <section class="section section--beige" aria-labelledby="benefits-heading">
+      <!-- Section 5: Popular Products with Quick Discovery Tabs -->
+      <section class="section" id="popular" aria-labelledby="popular-heading">
         <div class="container">
-          <div class="section-heading-center">
-            <h2 id="benefits-heading" class="section-title">Why Shop <span>With Us</span></h2>
+          <div class="section-header-split section-header-split--tabs">
+            <div>
+              <span class="eyebrow">Commercial Catalogue</span>
+              <h2 id="popular-heading" class="section-title">Popular Products</h2>
+            </div>
+
+            <div class="popular-tabs" id="tp-popular-tabs" role="tablist" aria-label="Filter popular products by department">
+              <button type="button" class="popular-tab is-active" data-pop-cat="all" role="tab" aria-selected="true">All</button>
+              <button type="button" class="popular-tab" data-pop-cat="aquarium-fish" role="tab" aria-selected="false">Aquarium &amp; Fish</button>
+              <button type="button" class="popular-tab" data-pop-cat="birds" role="tab" aria-selected="false">Birds</button>
+              <button type="button" class="popular-tab" data-pop-cat="small-pets" role="tab" aria-selected="false">Small Pets</button>
+              <button type="button" class="popular-tab" data-pop-cat="cages-accessories" role="tab" aria-selected="false">Cages</button>
+            </div>
           </div>
 
-          <div class="benefits-grid">
-            <div class="benefit-item">
-              <span class="benefit-item__icon" aria-hidden="true">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
-              </span>
-              <h3 class="benefit-item__title">Products for Different Pets</h3>
-              <p class="benefit-item__text">Aquarium fish, birds, small pets, tanks, cages, and daily care supplies.</p>
-            </div>
+          <div id="tp-popular-products" class="product-grid"></div>
 
-            <div class="benefit-item">
-              <span class="benefit-item__icon" aria-hidden="true">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
-              </span>
-              <h3 class="benefit-item__title">Carefully Presented Collections</h3>
-              <p class="benefit-item__text">Individual listings for every fish variety, bowl, tank dimension, and cage size.</p>
-            </div>
+          <div class="section-cta-bar">
+            <a href="/products" class="btn btn--secondary">Explore Full Catalogue (75 Products) →</a>
+          </div>
+        </div>
+      </section>
 
-            <div class="benefit-item">
-              <span class="benefit-item__icon" aria-hidden="true">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
-              </span>
-              <h3 class="benefit-item__title">Easy WhatsApp Ordering</h3>
-              <p class="benefit-item__text">Add items to your cart and send your formatted list directly to our store desk.</p>
+      <!-- Section 6: Configurable Promotional Banner -->
+      <section class="promo-band" id="tp-promo-banner" aria-label="Store Promotion">
+        <div class="container promo-band__inner">
+          <div class="promo-band__content">
+            <span class="eyebrow eyebrow--light" data-promo-eyebrow>TP PET PARADISE</span>
+            <h2 class="promo-band__title" data-promo-title>Everything Your Pets Need, All in One Place.</h2>
+            <p class="promo-band__text" data-promo-text>
+              Explore 25 aquarium fish varieties, 10 dry fish foods, fish bowls, Indian glass tanks, birds, small pets, and bird cages — ready for quick WhatsApp order confirmation.
+            </p>
+            <div class="promo-band__actions">
+              <a href="/products" class="btn btn--ivory" data-promo-cta>Shop All Products</a>
+              <a href="/contact" class="btn btn--outline-light" data-whatsapp-direct>Order on WhatsApp</a>
             </div>
+          </div>
+          <div class="promo-band__media">
+            <img
+              src="/assets/images/fish-goldfish-koi.jpg"
+              alt="Vibrant Oranda goldfish and ornamental koi at TP PET PARADISE"
+              loading="lazy"
+            />
+          </div>
+        </div>
+      </section>
 
+      <!-- Section 7: Compact Architectural Benefits Strip -->
+      <section class="benefits-strip" aria-labelledby="benefits-heading">
+        <div class="container">
+          <h2 id="benefits-heading" class="sr-only">Why Shop With TP PET PARADISE</h2>
+          <div class="benefits-strip__grid">
             <div class="benefit-item">
-              <span class="benefit-item__icon" aria-hidden="true">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-              </span>
-              <h3 class="benefit-item__title">Customer Support</h3>
-              <p class="benefit-item__text">Direct help checking availability, tank compatibility, and bird cage sizes.</p>
+              <span class="benefit-item__num">01</span>
+              <h3 class="benefit-item__title">Multi-Category Selection</h3>
+              <p class="benefit-item__text">Aquarium fish, tanks, bowls, birds, small pets, cages, and daily care supplies.</p>
+            </div>
+            <div class="benefit-item">
+              <span class="benefit-item__num">02</span>
+              <h3 class="benefit-item__title">Individual Size &amp; Variety Cards</h3>
+              <p class="benefit-item__text">Every fish species, food variety, bowl size, tank dimension, and cage size listed clearly.</p>
+            </div>
+            <div class="benefit-item">
+              <span class="benefit-item__num">03</span>
+              <h3 class="benefit-item__title">Direct WhatsApp Ordering</h3>
+              <p class="benefit-item__text">Build your cart and send your formatted item list to our store desk to review and confirm.</p>
+            </div>
+            <div class="benefit-item">
+              <span class="benefit-item__num">04</span>
+              <h3 class="benefit-item__title">In-Store Guidance</h3>
+              <p class="benefit-item__text">Speak directly with our team for live availability, tank setup, and enclosure pairing.</p>
             </div>
           </div>
         </div>
       </section>
     </main>
 
-    <!-- Deep Forest-Green Footer -->
+    <!-- Section G: Footer -->
     <footer class="site-footer">
       <div class="container">
         <div class="footer-grid">
@@ -277,19 +333,8 @@
               </div>
             </div>
             <p class="footer-brand__desc">
-              Aquarium fish, glass tanks, bowls, companion birds, small pets, cages, and everyday care essentials.
+              Aquarium fish, glass tanks, bowls, companion birds, small pets, cages, and everyday pet care supplies.
             </p>
-          </div>
-
-          <div>
-            <h3 class="footer-heading">Quick Links</h3>
-            <ul class="footer-links">
-              <li><a href="/">Home</a></li>
-              <li><a href="/products">Shop All</a></li>
-              <li><a href="/about">About Us</a></li>
-              <li><a href="/contact">Contact</a></li>
-              <li><a href="#" data-open-cart>Shopping Cart</a></li>
-            </ul>
           </div>
 
           <div>
@@ -299,6 +344,17 @@
               <li><a href="/products/birds">Birds</a></li>
               <li><a href="/products/small-pets">Small Pets</a></li>
               <li><a href="/products/cages-accessories">Cages &amp; Accessories</a></li>
+              <li><a href="/products">All Products</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <h3 class="footer-heading">Quick Links</h3>
+            <ul class="footer-links">
+              <li><a href="/">Home</a></li>
+              <li><a href="/about">About Us</a></li>
+              <li><a href="/contact">Contact</a></li>
+              <li><a href="#" data-open-cart>Shopping Cart</a></li>
             </ul>
           </div>
 
