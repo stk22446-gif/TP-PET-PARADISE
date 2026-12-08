@@ -12,7 +12,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=Outfit:wght@500;600;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="/style.css" />
@@ -23,40 +23,56 @@
         <p class="announcement-bar__text" data-announcement-text>
           In-store pickup &amp; direct WhatsApp ordering for Aquatics, Birds, Small Pets &amp; Habitats.
         </p>
-        <a href="/contact" class="announcement-bar__link" data-whatsapp-direct>
+        <a href="https://wa.me/918277589096" class="announcement-bar__link" target="_blank" rel="noopener noreferrer">
           Order on WhatsApp <span aria-hidden="true">→</span>
         </a>
       </div>
     </div>
 
-    <header class="site-header">
-      <div class="container header-main">
+    <header class="site-header site-header--compact">
+      <div class="container header-compact">
         <a href="/" class="brand-mark" aria-label="TP PET PARADISE Home">
-          <img src="/assets/icons/logo.svg" alt="TP PET PARADISE Logo" class="brand-mark__logo" width="36" height="36" />
+          <img src="/assets/icons/logo.svg" alt="TP PET PARADISE Logo" class="brand-mark__logo" width="34" height="34" />
           <span class="brand-mark__text">
             <span class="brand-mark__name">TP PET PARADISE</span>
             <span class="brand-mark__tag">A World of Pets &amp; Aquatics</span>
           </span>
         </a>
 
-        <div class="header-search">
-          <form class="header-search__form" id="tp-header-search-form" role="search">
-            <label for="tp-header-search-input" class="sr-only">Search products</label>
-            <input
-              type="search"
-              id="tp-header-search-input"
-              class="header-search__input"
-              placeholder="Search aquarium fish, dry food, bowls, tanks, birds, cages..."
-              autocomplete="off"
-            />
-            <button type="submit" class="header-search__btn">Search</button>
-          </form>
-          <div id="tp-search-suggestions" class="search-suggestions" role="listbox" aria-label="Search suggestions"></div>
-        </div>
+        <nav class="primary-nav primary-nav--inline" aria-label="Main navigation">
+          <a href="/" class="primary-nav__link">Home</a>
+          <a href="/products/aquarium-fish" class="primary-nav__link">Aquarium &amp; Fish</a>
+          <a href="/products/birds" class="primary-nav__link">Birds</a>
+          <a href="/products/small-pets" class="primary-nav__link">Small Pets</a>
+          <a href="/products/cages-accessories" class="primary-nav__link">Cages &amp; Accessories</a>
+          <a href="/products" class="primary-nav__link">All Products</a>
+          <a href="/about" class="primary-nav__link">About Us</a>
+          <a href="/contact" class="primary-nav__link">Contact</a>
+        </nav>
 
-        <div class="header-actions">
+        <div class="header-compact__tools">
+          <div class="header-search header-search--compact">
+            <form class="header-search__form" id="tp-header-search-form" role="search">
+              <label for="tp-header-search-input" class="sr-only">Search products</label>
+              <input
+                type="search"
+                id="tp-header-search-input"
+                class="header-search__input"
+                placeholder="Search products..."
+                autocomplete="off"
+              />
+              <button type="submit" class="header-search__btn" aria-label="Search">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="11" cy="11" r="8" />
+                  <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                </svg>
+              </button>
+            </form>
+            <div id="tp-search-suggestions" class="search-suggestions" role="listbox" aria-label="Search suggestions"></div>
+          </div>
+
           <button type="button" class="cart-trigger" data-open-cart aria-label="Open shopping cart">
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" />
               <line x1="3" y1="6" x2="21" y2="6" />
               <path d="M16 10a4 4 0 0 1-8 0" />
@@ -72,21 +88,6 @@
               <line x1="3" y1="18" x2="21" y2="18" />
             </svg>
           </button>
-        </div>
-      </div>
-
-      <div class="header-nav-bar">
-        <div class="container">
-          <nav class="primary-nav" aria-label="Category navigation">
-            <a href="/" class="primary-nav__link">Home</a>
-            <a href="/products/aquarium-fish" class="primary-nav__link">Aquarium &amp; Fish</a>
-            <a href="/products/birds" class="primary-nav__link">Birds</a>
-            <a href="/products/small-pets" class="primary-nav__link">Small Pets</a>
-            <a href="/products/cages-accessories" class="primary-nav__link">Cages &amp; Accessories</a>
-            <a href="/products" class="primary-nav__link">All Products</a>
-            <a href="/about" class="primary-nav__link">About Us</a>
-            <a href="/contact" class="primary-nav__link">Contact</a>
-          </nav>
         </div>
       </div>
 
@@ -138,7 +139,7 @@
         </div>
       </section>
 
-      <section class="section" id="tp-recently-viewed-section" style="display: none;" aria-labelledby="recent-heading">
+      <section class="section" id="tp-recently-viewed-section" hidden aria-labelledby="recent-heading">
         <div class="container">
           <div class="section-header-split">
             <div>
@@ -191,10 +192,10 @@
           <div>
             <h3 class="footer-heading">Contact Information</h3>
             <ul class="footer-links">
-              <li><span data-store-hours>Monday – Sunday, 10:00 AM – 8:30 PM</span></li>
-              <li><span data-store-phone>+91 98765 43210</span></li>
-              <li><a href="mailto:hello@tppetparadise.in" data-store-email>hello@tppetparadise.in</a></li>
-              <li><a href="/contact" data-whatsapp-direct>Order on WhatsApp →</a></li>
+              <li><span data-store-location>3rd B Cross Rd, Gokula Layout, Krishnarajapuram, Bengaluru, Karnataka 560036, India.</span></li>
+              <li><a href="tel:+918277589096" data-store-phone>+91 82775 89096</a></li>
+              <li><a href="https://wa.me/918277589096" target="_blank" rel="noopener noreferrer">Chat on WhatsApp →</a></li>
+              <li><a href="https://www.google.com/maps/search/?api=1&query=3rd+B+Cross+Rd,+Gokula+Layout,+Krishnarajapuram,+Bengaluru,+Karnataka+560036,+India" target="_blank" rel="noopener noreferrer" data-maps-url>View on Google Maps →</a></li>
             </ul>
           </div>
         </div>

@@ -24,11 +24,14 @@
   var TP_CONFIG = {
     brandName: "TP PET PARADISE",
     tagline: "A WORLD OF PETS & AQUATICS",
-    whatsappNumber: "919876543210",
-    phoneDisplay: "+91 98765 43210",
-    email: "hello@tppetparadise.in",
-    location: "India — In-Store Pickup & Local Delivery Enquiries",
-    hours: "Monday – Sunday, 10:00 AM – 8:30 PM",
+    whatsappNumber: "918277589096",
+    whatsappUrl: "https://wa.me/918277589096",
+    phoneDisplay: "+91 82775 89096",
+    phoneHref: "tel:+918277589096",
+    location:
+      "3rd B Cross Rd, Gokula Layout, Krishnarajapuram, Bengaluru, Karnataka 560036, India.",
+    mapsUrl:
+      "https://www.google.com/maps/search/?api=1&query=3rd+B+Cross+Rd,+Gokula+Layout,+Krishnarajapuram,+Bengaluru,+Karnataka+560036,+India",
     announcementText:
       "In-store pickup & direct WhatsApp ordering for Aquatics, Birds, Small Pets & Habitats.",
     currencyCode: "INR",
@@ -56,7 +59,7 @@
       shortName: "Aquarium & Fish",
       tagline:
         "25 fish varieties, Indian glass tanks, bowls, lighting, filtration & treatments.",
-      image: "/assets/images/hero-aquarium.jpg"
+      image: "/assets/images/fish-tetras.jpg"
     },
     {
       id: "birds",
@@ -1539,7 +1542,7 @@
      ========================================================================== */
   var TP_WHATSAPP = {
     getWhatsappNumber: function () {
-      return String(TP_CONFIG.whatsappNumber || "919876543210").replace(
+      return String(TP_CONFIG.whatsappNumber || "918277589096").replace(
         /[^\d]/g,
         ""
       );
@@ -2084,16 +2087,13 @@
 
     document.querySelectorAll("[data-store-phone]").forEach(function (el) {
       el.textContent = TP_CONFIG.phoneDisplay;
-    });
-    document.querySelectorAll("[data-store-email]").forEach(function (el) {
-      el.textContent = TP_CONFIG.email;
-      if (el.tagName === "A") el.setAttribute("href", "mailto:" + TP_CONFIG.email);
-    });
-    document.querySelectorAll("[data-store-hours]").forEach(function (el) {
-      el.textContent = TP_CONFIG.hours;
+      if (el.tagName === "A") el.setAttribute("href", TP_CONFIG.phoneHref);
     });
     document.querySelectorAll("[data-store-location]").forEach(function (el) {
       el.textContent = TP_CONFIG.location;
+    });
+    document.querySelectorAll("[data-maps-url]").forEach(function (el) {
+      if (el.tagName === "A") el.setAttribute("href", TP_CONFIG.mapsUrl);
     });
 
     var yearEl = document.getElementById("tp-year");
@@ -2208,32 +2208,67 @@
 
   function initHomePage() {
     var catGrid = document.getElementById("tp-home-categories");
-    if (catGrid) {
-      catGrid.innerHTML = TP_CATEGORIES.map(function (cat, idx) {
-        var url = getCategoryUrl(cat.id);
-        var count = TP_PRODUCTS.filter(function (p) {
-          return p.category === cat.id;
+    if (catGrid && TP_CATEGORIES.length >= 4) {
+      function catCount(id) {
+        return TP_PRODUCTS.filter(function (p) {
+          return p.category === id;
         }).length;
-        var slotClass =
-          idx === 0
-            ? "mosaic-card mosaic-card--lead"
-            : idx === 1
-            ? "mosaic-card mosaic-card--wide"
-            : "mosaic-card mosaic-card--tile";
+      }
 
-        return [
-          '<a href="' + url + '" class="' + slotClass + '">',
-          '  <img src="' + escapeHtml(cat.image) + '" alt="' + escapeHtml(cat.name) + '" class="mosaic-card__img" loading="lazy" />',
-          '  <div class="mosaic-card__scrim" aria-hidden="true"></div>',
-          '  <div class="mosaic-card__content">',
-          '    <span class="mosaic-card__count">' + count + " Items</span>",
-          '    <h3 class="mosaic-card__title">' + escapeHtml(cat.name) + "</h3>",
-          '    <p class="mosaic-card__desc">' + escapeHtml(cat.tagline) + "</p>",
-          '    <span class="mosaic-card__cta">Explore ' + escapeHtml(cat.shortName) + " →</span>",
-          "  </div>",
-          "</a>"
-        ].join("\n");
-      }).join("\n");
+      var c0 = TP_CATEGORIES[0];
+      var c1 = TP_CATEGORIES[1];
+      var c2 = TP_CATEGORIES[2];
+      var c3 = TP_CATEGORIES[3];
+
+      catGrid.innerHTML = [
+        '<article class="dept-feature">',
+        '  <a href="' + getCategoryUrl(c0.id) + '" class="dept-feature__media">',
+        '    <img src="' + escapeHtml(c0.image) + '" alt="' + escapeHtml(c0.name) + '" loading="lazy" />',
+        "  </a>",
+        '  <div class="dept-feature__body">',
+        '    <span class="dept-feature__num">01 · ' + catCount(c0.id) + " Products</span>",
+        '    <h3 class="dept-feature__title">' + escapeHtml(c0.name) + "</h3>",
+        '    <p class="dept-feature__desc">' + escapeHtml(c0.tagline) + "</p>",
+        '    <p class="dept-feature__meta">Fish Varieties · Dry Foods · Bowls · Indian Tanks · Hardware</p>',
+        '    <div><a href="' + getCategoryUrl(c0.id) + '" class="btn btn--primary btn--sm">Explore ' + escapeHtml(c0.shortName) + " →</a></div>",
+        "  </div>",
+        "</article>",
+
+        '<article class="dept-feature dept-feature--reverse">',
+        '  <div class="dept-feature__body">',
+        '    <span class="dept-feature__num">02 · ' + catCount(c1.id) + " Products</span>",
+        '    <h3 class="dept-feature__title">' + escapeHtml(c1.name) + "</h3>",
+        '    <p class="dept-feature__desc">' + escapeHtml(c1.tagline) + "</p>",
+        '    <p class="dept-feature__meta">Budgies · Cockatiels · Lovebirds · Conures · Tamed Birds</p>',
+        '    <div><a href="' + getCategoryUrl(c1.id) + '" class="btn btn--primary btn--sm">Explore ' + escapeHtml(c1.shortName) + " →</a></div>",
+        "  </div>",
+        '  <a href="' + getCategoryUrl(c1.id) + '" class="dept-feature__media">',
+        '    <img src="' + escapeHtml(c1.image) + '" alt="' + escapeHtml(c1.name) + '" loading="lazy" />',
+        "  </a>",
+        "</article>",
+
+        '<div class="dept-pair">',
+        '  <a href="' + getCategoryUrl(c2.id) + '" class="dept-panel">',
+        '    <div class="dept-panel__media"><img src="' + escapeHtml(c2.image) + '" alt="' + escapeHtml(c2.name) + '" loading="lazy" /></div>',
+        '    <div class="dept-panel__body">',
+        '      <span class="dept-feature__num">03 · ' + catCount(c2.id) + " Products</span>",
+        "      <h3>" + escapeHtml(c2.name) + "</h3>",
+        "      <p>" + escapeHtml(c2.tagline) + "</p>",
+        '      <span class="dept-panel__link">Explore ' + escapeHtml(c2.shortName) + " →</span>",
+        "    </div>",
+        "  </a>",
+
+        '  <a href="' + getCategoryUrl(c3.id) + '" class="dept-panel">',
+        '    <div class="dept-panel__media"><img src="' + escapeHtml(c3.image) + '" alt="' + escapeHtml(c3.name) + '" loading="lazy" /></div>',
+        '    <div class="dept-panel__body">',
+        '      <span class="dept-feature__num">04 · ' + catCount(c3.id) + " Products</span>",
+        "      <h3>" + escapeHtml(c3.name) + "</h3>",
+        "      <p>" + escapeHtml(c3.tagline) + "</p>",
+        '      <span class="dept-panel__link">Explore ' + escapeHtml(c3.shortName) + " →</span>",
+        "    </div>",
+        "  </a>",
+        "</div>"
+      ].join("\n");
     }
 
     var featuredGrid = document.getElementById("tp-featured-collections");
@@ -2346,6 +2381,9 @@
     var titleEl = document.getElementById("tp-catalogue-title");
     var subtitleEl = document.getElementById("tp-catalogue-subtitle");
     var breadcrumbEl = document.getElementById("tp-breadcrumb-current");
+    var bannerEl = document.getElementById("tp-category-banner");
+    var bannerImgEl = document.getElementById("tp-category-banner-img");
+    var subcatPillsEl = document.getElementById("tp-subcat-pills");
     var resultCountEl = document.getElementById("tp-result-count");
     var activeFiltersEl = document.getElementById("tp-active-filters");
     var sortSelectEl = document.getElementById("tp-sort-select");
@@ -2411,11 +2449,18 @@
       var activeCat = TP_CATEGORIES.find(function (c) {
         return c.id === state.category;
       });
+      if (bannerEl) {
+        bannerEl.setAttribute("data-category-theme", activeCat ? activeCat.id : "all");
+      }
       if (activeCat) {
         document.title = activeCat.name + " | " + TP_CONFIG.brandName;
         if (titleEl) titleEl.textContent = activeCat.name;
         if (subtitleEl) subtitleEl.textContent = activeCat.tagline;
         if (breadcrumbEl) breadcrumbEl.textContent = activeCat.name;
+        if (bannerImgEl) {
+          bannerImgEl.src = activeCat.image;
+          bannerImgEl.alt = activeCat.name + " at TP PET PARADISE";
+        }
       } else {
         document.title = "All Products | " + TP_CONFIG.brandName;
         if (titleEl) titleEl.textContent = "Complete Pet & Aquatics Catalogue";
@@ -2424,6 +2469,70 @@
             "Explore aquarium fish, dry fish food, tanks, bowls, lighting, filtration, birds, small pets, cages, and accessories.";
         }
         if (breadcrumbEl) breadcrumbEl.textContent = "All Products";
+        if (bannerImgEl) {
+          bannerImgEl.src = "/assets/images/about-store.jpg";
+          bannerImgEl.alt = "TP PET PARADISE Pet & Aquatics Catalogue";
+        }
+      }
+
+      if (subcatPillsEl) {
+        var catPool =
+          state.category === "all"
+            ? TP_PRODUCTS
+            : TP_PRODUCTS.filter(function (p) {
+                return p.category === state.category;
+              });
+        var subCounts = {};
+        var subOrder = [];
+        catPool.forEach(function (p) {
+          var sub = p.subcategory || p.categoryLabel;
+          if (!sub) return;
+          if (!subCounts[sub]) {
+            subCounts[sub] = 0;
+            subOrder.push(sub);
+          }
+          subCounts[sub] += 1;
+        });
+
+        if (subOrder.length > 1) {
+          var allPill =
+            '<button type="button" class="subcat-pill' +
+            (state.subcategories.length === 0 ? " is-active" : "") +
+            '" data-pill-sub="">All (' +
+            catPool.length +
+            ")</button>";
+          var pillsHtml = subOrder
+            .map(function (sub) {
+              var isAct =
+                state.subcategories.length === 1 && state.subcategories[0] === sub;
+              return (
+                '<button type="button" class="subcat-pill' +
+                (isAct ? " is-active" : "") +
+                '" data-pill-sub="' +
+                escapeHtml(sub) +
+                '">' +
+                escapeHtml(sub) +
+                " (" +
+                subCounts[sub] +
+                ")</button>"
+              );
+            })
+            .join("");
+          subcatPillsEl.innerHTML = allPill + pillsHtml;
+          subcatPillsEl.hidden = false;
+
+          subcatPillsEl.querySelectorAll("[data-pill-sub]").forEach(function (btn) {
+            btn.addEventListener("click", function () {
+              var subVal = btn.getAttribute("data-pill-sub");
+              state.subcategories = subVal ? [subVal] : [];
+              renderSidebarControls();
+              renderCatalogue();
+            });
+          });
+        } else {
+          subcatPillsEl.innerHTML = "";
+          subcatPillsEl.hidden = true;
+        }
       }
     }
 

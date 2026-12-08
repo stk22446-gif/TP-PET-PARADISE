@@ -3,43 +3,43 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>TP PET PARADISE — Online Pet &amp; Aquatics Store</title>
+    <title>TP PET PARADISE — A World of Pets &amp; Aquatics</title>
     <meta
       name="description"
-      content="Shop 25 aquarium fish varieties, 10 dry fish foods, fish bowls, Indian glass tanks, birds, small pets, and bird cages at TP PET PARADISE with direct WhatsApp ordering."
+      content="Explore aquarium essentials, 25 freshwater fish varieties, 10 dry fish foods, fish bowls, Indian glass tanks, companion birds, small pets, and cages at TP PET PARADISE in Bengaluru."
     />
     <link rel="icon" type="image/svg+xml" href="/assets/icons/favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=Outfit:wght@500;600;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="/style.css" />
   </head>
   <body>
-    <!-- Top Announcement Bar -->
+    <!-- 1. Compact Announcement Bar -->
     <div class="announcement-bar">
       <div class="container announcement-bar__inner">
         <p class="announcement-bar__text" data-announcement-text>
           In-store pickup &amp; direct WhatsApp ordering for Aquatics, Birds, Small Pets &amp; Habitats.
         </p>
-        <a href="/contact" class="announcement-bar__link" data-whatsapp-direct>
+        <a href="https://wa.me/918277589096" class="announcement-bar__link" target="_blank" rel="noopener noreferrer">
           Order on WhatsApp <span aria-hidden="true">→</span>
         </a>
       </div>
     </div>
 
-    <!-- Multi-Level E-Commerce Header -->
-    <header class="site-header">
-      <div class="container header-main">
+    <!-- 2. Compact Single-Row Navigation Header -->
+    <header class="site-header site-header--compact">
+      <div class="container header-compact">
         <a href="/" class="brand-mark" aria-label="TP PET PARADISE Home">
           <img
             src="/assets/icons/logo.svg"
             alt="TP PET PARADISE Logo"
             class="brand-mark__logo"
-            width="36"
-            height="36"
+            width="34"
+            height="34"
           />
           <span class="brand-mark__text">
             <span class="brand-mark__name">TP PET PARADISE</span>
@@ -47,24 +47,40 @@
           </span>
         </a>
 
-        <div class="header-search">
-          <form class="header-search__form" id="tp-header-search-form" role="search">
-            <label for="tp-header-search-input" class="sr-only">Search pets, fish, tanks, birds, or cages</label>
-            <input
-              type="search"
-              id="tp-header-search-input"
-              class="header-search__input"
-              placeholder="Search aquarium fish, dry food, bowls, tanks, birds, cages..."
-              autocomplete="off"
-            />
-            <button type="submit" class="header-search__btn">Search</button>
-          </form>
-          <div id="tp-search-suggestions" class="search-suggestions" role="listbox" aria-label="Search suggestions"></div>
-        </div>
+        <nav class="primary-nav primary-nav--inline" aria-label="Main navigation">
+          <a href="/" class="primary-nav__link is-active">Home</a>
+          <a href="/products/aquarium-fish" class="primary-nav__link" data-nav-category="aquarium-fish">Aquarium &amp; Fish</a>
+          <a href="/products/birds" class="primary-nav__link" data-nav-category="birds">Birds</a>
+          <a href="/products/small-pets" class="primary-nav__link" data-nav-category="small-pets">Small Pets</a>
+          <a href="/products/cages-accessories" class="primary-nav__link" data-nav-category="cages-accessories">Cages &amp; Accessories</a>
+          <a href="/products" class="primary-nav__link">All Products</a>
+          <a href="/about" class="primary-nav__link">About</a>
+          <a href="/contact" class="primary-nav__link">Contact</a>
+        </nav>
 
-        <div class="header-actions">
+        <div class="header-compact__tools">
+          <div class="header-search header-search--compact">
+            <form class="header-search__form" id="tp-header-search-form" role="search">
+              <label for="tp-header-search-input" class="sr-only">Search pets, fish, tanks, birds, or cages</label>
+              <input
+                type="search"
+                id="tp-header-search-input"
+                class="header-search__input"
+                placeholder="Search products..."
+                autocomplete="off"
+              />
+              <button type="submit" class="header-search__btn" aria-label="Search">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="11" cy="11" r="8" />
+                  <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                </svg>
+              </button>
+            </form>
+            <div id="tp-search-suggestions" class="search-suggestions" role="listbox" aria-label="Search suggestions"></div>
+          </div>
+
           <button type="button" class="cart-trigger" data-open-cart aria-label="Open shopping cart">
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" />
               <line x1="3" y1="6" x2="21" y2="6" />
               <path d="M16 10a4 4 0 0 1-8 0" />
@@ -90,21 +106,6 @@
         </div>
       </div>
 
-      <div class="header-nav-bar">
-        <div class="container">
-          <nav class="primary-nav" aria-label="Category navigation">
-            <a href="/" class="primary-nav__link is-active">Home</a>
-            <a href="/products/aquarium-fish" class="primary-nav__link" data-nav-category="aquarium-fish">Aquarium &amp; Fish</a>
-            <a href="/products/birds" class="primary-nav__link" data-nav-category="birds">Birds</a>
-            <a href="/products/small-pets" class="primary-nav__link" data-nav-category="small-pets">Small Pets</a>
-            <a href="/products/cages-accessories" class="primary-nav__link" data-nav-category="cages-accessories">Cages &amp; Accessories</a>
-            <a href="/products" class="primary-nav__link">All Products</a>
-            <a href="/about" class="primary-nav__link">About Us</a>
-            <a href="/contact" class="primary-nav__link">Contact</a>
-          </nav>
-        </div>
-      </div>
-
       <nav id="tp-mobile-nav" class="mobile-nav-panel" aria-label="Mobile navigation">
         <ul class="mobile-nav-panel__list">
           <li><a href="/" class="mobile-nav-panel__link is-active">Home</a></li>
@@ -113,214 +114,238 @@
           <li><a href="/products/small-pets" class="mobile-nav-panel__link">Small Pets</a></li>
           <li><a href="/products/cages-accessories" class="mobile-nav-panel__link">Cages &amp; Accessories</a></li>
           <li><a href="/products" class="mobile-nav-panel__link">All Products</a></li>
-          <li><a href="/about" class="mobile-nav-panel__link">About Us</a></li>
+          <li><a href="/about" class="mobile-nav-panel__link">About</a></li>
           <li><a href="/contact" class="mobile-nav-panel__link">Contact</a></li>
         </ul>
       </nav>
     </header>
 
     <main>
-      <!-- Section 1: Impactful Split-Layout Hero -->
-      <section class="hero">
-        <div class="container hero__grid">
-          <div class="hero__content">
-            <span class="eyebrow">TP PET PARADISE · A World of Pets &amp; Aquatics</span>
-            <h1 class="hero__title">A WORLD FULL OF LIFE.</h1>
-            <p class="hero__lead">
-              Freshwater aquarium fish, Indian glass tanks, dry fish foods, hand-tamed birds, small pets, and enclosures — curated for healthy habitats.
-            </p>
-            <div class="hero__actions">
-              <a href="/products" class="btn btn--primary">Shop All Products</a>
-              <a href="#categories" class="btn btn--secondary">Explore Departments</a>
-            </div>
-            <div class="hero__quick-links" aria-label="Quick department links">
-              <a href="/products/aquarium-fish" class="hero__quick-link">Aquarium &amp; Fish <span>51</span></a>
-              <a href="/products/birds" class="hero__quick-link">Birds <span>9</span></a>
-              <a href="/products/small-pets" class="hero__quick-link">Small Pets <span>4</span></a>
-              <a href="/products/cages-accessories" class="hero__quick-link">Cages &amp; Accessories <span>11</span></a>
-            </div>
-          </div>
+      <!-- Full-Width Immersive Editorial Hero -->
+      <section class="hero-immersive">
+        <img
+          src="/assets/images/hero-aquarium.jpg"
+          alt="Planted freshwater aquarium at TP PET PARADISE"
+          class="hero-immersive__bg"
+        />
+        <div class="hero-immersive__scrim" aria-hidden="true"></div>
 
-          <div class="hero__media">
-            <div class="hero__media-primary">
-              <img
-                src="/assets/images/hero-aquarium.jpg"
-                alt="Planted freshwater aquarium with tropical fish at TP PET PARADISE"
-                class="hero__img-main"
-              />
-            </div>
-            <div class="hero__media-secondary">
-              <img src="/assets/images/cat-birds.jpg" alt="Budgies and cockatiels at TP PET PARADISE" />
-              <img src="/assets/images/cat-small-pets.jpg" alt="Domestic rabbit with fresh hay" />
+        <div class="container hero-immersive__inner">
+          <div class="hero-immersive__content">
+            <span class="eyebrow eyebrow--light">TP PET PARADISE · Bengaluru</span>
+            <h1 class="hero-immersive__title">Everything Your Pets Need. All in One Place.</h1>
+            <p class="hero-immersive__lead">
+              Freshwater aquarium fish, Indian glass tanks, dry fish food, hand-tamed birds, small pets, and enclosures — curated for healthy habitats.
+            </p>
+            <div class="hero-immersive__actions">
+              <a href="/products" class="btn btn--terracotta">Shop All Products</a>
+              <a href="#categories" class="btn btn--outline-light">Explore Departments</a>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- Section 2: Editorial Category Showcase -->
+      <!-- Editorial Department Showcases -->
       <section class="section section--white" id="categories" aria-labelledby="categories-heading">
         <div class="container">
           <div class="section-header-split">
             <div>
-              <span class="eyebrow">Shop by Department</span>
-              <h2 id="categories-heading" class="section-title">Explore Every Habitat</h2>
+              <span class="eyebrow">Departments</span>
+              <h2 id="categories-heading" class="section-title">Explore Every Department</h2>
             </div>
-            <a href="/products" class="text-link">View All 75 Products →</a>
+            <a href="/products" class="text-link">View All Products →</a>
           </div>
 
-          <div id="tp-home-categories" class="category-mosaic"></div>
+          <div id="tp-home-categories" class="dept-stack"></div>
         </div>
       </section>
 
-      <!-- Section 3: Featured Collections -->
-      <section class="section section--beige" id="collections" aria-labelledby="collections-heading">
+      <!-- 5. Featured Products -->
+      <section class="section" id="featured" aria-labelledby="featured-heading">
         <div class="container">
           <div class="section-header-split">
             <div>
-              <span class="eyebrow">Curated Highlights</span>
-              <h2 id="collections-heading" class="section-title">Featured Collections</h2>
+              <span class="eyebrow">Catalogue</span>
+              <h2 id="featured-heading" class="section-title">Featured Products</h2>
             </div>
-            <a href="/products/aquarium-fish" class="text-link">Browse Aquatics →</a>
+            <a href="/products" class="text-link">View All Products →</a>
           </div>
 
-          <div id="tp-featured-collections" class="featured-grid"></div>
+          <div id="tp-popular-products" class="product-grid"></div>
         </div>
       </section>
 
-      <!-- Section 4: Editorial Brand Story -->
-      <section class="section section--white" id="story" aria-labelledby="story-heading">
-        <div class="container editorial-story">
-          <figure class="editorial-story__media">
+      <!-- 6. Selected Department Collections -->
+      <section class="section section--white" aria-labelledby="collections-heading">
+        <div class="container">
+          <div class="section-header-split">
+            <div>
+              <span class="eyebrow">Curated Focus</span>
+              <h2 id="collections-heading" class="section-title">Selected Department Collections</h2>
+            </div>
+          </div>
+
+          <div class="collections-row">
+            <a href="/products/aquarium-fish" class="collection-tile">
+              <div class="collection-tile__media">
+                <img src="/assets/images/fish-goldfish-koi.jpg" alt="Freshwater aquarium fish and Indian glass tanks" loading="lazy" />
+              </div>
+              <div class="collection-tile__body">
+                <span class="collection-tile__kicker">Aquatics</span>
+                <h3>25 Fish Varieties &amp; Indian Glass Tanks</h3>
+                <p>Livebearers, tetras, bettas, goldfish, dry fish foods, bowls, and 12×6 to 24×12 tanks.</p>
+                <span class="collection-tile__link">Browse Aquatics →</span>
+              </div>
+            </a>
+
+            <a href="/products/birds" class="collection-tile">
+              <div class="collection-tile__media">
+                <img src="/assets/images/bird-cockatiel.jpg" alt="Hand-tamed cockatiels and companion birds" loading="lazy" />
+              </div>
+              <div class="collection-tile__body">
+                <span class="collection-tile__kicker">Avian</span>
+                <h3>Companion &amp; Hand-Tamed Birds</h3>
+                <p>Budgies, cockatiels, lovebirds, conures, cuttlefish bone, and mineral calcium blocks.</p>
+                <span class="collection-tile__link">Browse Birds →</span>
+              </div>
+            </a>
+
+            <a href="/products/cages-accessories" class="collection-tile">
+              <div class="collection-tile__media">
+                <img src="/assets/images/cage-bird.jpg" alt="Powder-coated bird cages and habitat accessories" loading="lazy" />
+              </div>
+              <div class="collection-tile__body">
+                <span class="collection-tile__kicker">Habitats</span>
+                <h3>Bird Cages, Breeding Boxes &amp; Care</h3>
+                <p>1 FT, 1.5 FT, and 2 FT cages, house cages, breeding boxes, wheels, and bedding.</p>
+                <span class="collection-tile__link">Browse Cages →</span>
+              </div>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. Concise Store Introduction -->
+      <section class="section section--sage" id="story" aria-labelledby="story-heading">
+        <div class="container store-intro">
+          <div class="store-intro__media">
             <img
               src="/assets/images/about-store.jpg"
               alt="Inside TP PET PARADISE showing planted glass aquariums and natural shelving"
               loading="lazy"
             />
-            <figcaption class="editorial-story__caption">
-              TP PET PARADISE · Aquatics, Avian &amp; Small Companion Specialists
-            </figcaption>
-          </figure>
+          </div>
 
-          <div class="editorial-story__body">
-            <span class="eyebrow">Our Philosophy</span>
-            <h2 id="story-heading" class="section-title">Healthy animals begin with honest habitats.</h2>
-            <p class="editorial-story__lead">
-              Every setup starts with the right environment. Whether you are cycling a 24×12 Indian glass tank, selecting a hand-tamed cockatiel, or choosing dry fish food, we list each variety and size individually so you know exactly what you are ordering.
+          <div class="store-intro__body">
+            <span class="eyebrow">About TP PET PARADISE</span>
+            <h2 id="story-heading" class="section-title">A dedicated neighbourhood store for pets and aquatics.</h2>
+            <p class="store-intro__lead">
+              Located in Krishnarajapuram, Bengaluru, TP PET PARADISE offers freshwater fish, Indian glass tanks, dry fish food, companion birds, small pets, and species-appropriate cages — with every variety and size listed clearly so you can confirm availability directly on WhatsApp.
             </p>
-
-            <div class="editorial-pillars">
-              <div class="editorial-pillar">
-                <span class="editorial-pillar__num">01</span>
-                <div>
-                  <h3>Individual Size &amp; Variety Clarity</h3>
-                  <p>25 fish varieties, 10 dry foods, 4 bowl sizes, 3 tank dimensions, and 3 bird cage sizes listed separately.</p>
-                </div>
-              </div>
-              <div class="editorial-pillar">
-                <span class="editorial-pillar__num">02</span>
-                <div>
-                  <h3>Balanced Multi-Species Store</h3>
-                  <p>Freshwater aquatics, hardware, companion &amp; tamed birds, small pets, and durable enclosures under one roof.</p>
-                </div>
-              </div>
-              <div class="editorial-pillar">
-                <span class="editorial-pillar__num">03</span>
-                <div>
-                  <h3>Direct WhatsApp Confirmation</h3>
-                  <p>Build your cart online and send a formatted item list to verify live store availability before pickup.</p>
-                </div>
-              </div>
-            </div>
-
-            <div class="editorial-story__actions">
-              <a href="/about" class="btn btn--primary btn--sm">Read Our Story</a>
-              <a href="/contact" class="btn btn--secondary btn--sm" data-whatsapp-direct>Message Store Desk</a>
+            <div class="store-intro__actions">
+              <a href="/about" class="btn btn--primary btn--sm">About Us</a>
+              <a href="https://wa.me/918277589096" class="btn btn--secondary btn--sm" target="_blank" rel="noopener noreferrer">Order on WhatsApp</a>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- Section 5: Popular Products with Quick Discovery Tabs -->
-      <section class="section" id="popular" aria-labelledby="popular-heading">
-        <div class="container">
-          <div class="section-header-split section-header-split--tabs">
-            <div>
-              <span class="eyebrow">Commercial Catalogue</span>
-              <h2 id="popular-heading" class="section-title">Popular Products</h2>
-            </div>
-
-            <div class="popular-tabs" id="tp-popular-tabs" role="tablist" aria-label="Filter popular products by department">
-              <button type="button" class="popular-tab is-active" data-pop-cat="all" role="tab" aria-selected="true">All</button>
-              <button type="button" class="popular-tab" data-pop-cat="aquarium-fish" role="tab" aria-selected="false">Aquarium &amp; Fish</button>
-              <button type="button" class="popular-tab" data-pop-cat="birds" role="tab" aria-selected="false">Birds</button>
-              <button type="button" class="popular-tab" data-pop-cat="small-pets" role="tab" aria-selected="false">Small Pets</button>
-              <button type="button" class="popular-tab" data-pop-cat="cages-accessories" role="tab" aria-selected="false">Cages</button>
-            </div>
-          </div>
-
-          <div id="tp-popular-products" class="product-grid"></div>
-
-          <div class="section-cta-bar">
-            <a href="/products" class="btn btn--secondary">Explore Full Catalogue (75 Products) →</a>
-          </div>
-        </div>
-      </section>
-
-      <!-- Section 6: Configurable Promotional Banner -->
-      <section class="promo-band" id="tp-promo-banner" aria-label="Store Promotion">
-        <div class="container promo-band__inner">
-          <div class="promo-band__content">
-            <span class="eyebrow eyebrow--light" data-promo-eyebrow>TP PET PARADISE</span>
-            <h2 class="promo-band__title" data-promo-title>Everything Your Pets Need, All in One Place.</h2>
-            <p class="promo-band__text" data-promo-text>
-              Explore 25 aquarium fish varieties, 10 dry fish foods, fish bowls, Indian glass tanks, birds, small pets, and bird cages — ready for quick WhatsApp order confirmation.
-            </p>
-            <div class="promo-band__actions">
-              <a href="/products" class="btn btn--ivory" data-promo-cta>Shop All Products</a>
-              <a href="/contact" class="btn btn--outline-light" data-whatsapp-direct>Order on WhatsApp</a>
-            </div>
-          </div>
-          <div class="promo-band__media">
-            <img
-              src="/assets/images/fish-goldfish-koi.jpg"
-              alt="Vibrant Oranda goldfish and ornamental koi at TP PET PARADISE"
-              loading="lazy"
-            />
-          </div>
-        </div>
-      </section>
-
-      <!-- Section 7: Compact Architectural Benefits Strip -->
+      <!-- 8. Genuine Store Benefits -->
       <section class="benefits-strip" aria-labelledby="benefits-heading">
         <div class="container">
-          <h2 id="benefits-heading" class="sr-only">Why Shop With TP PET PARADISE</h2>
-          <div class="benefits-strip__grid">
+          <h2 id="benefits-heading" class="sr-only">Store Standards</h2>
+          <div class="benefits-strip__grid benefits-strip__grid--3">
             <div class="benefit-item">
               <span class="benefit-item__num">01</span>
-              <h3 class="benefit-item__title">Multi-Category Selection</h3>
-              <p class="benefit-item__text">Aquarium fish, tanks, bowls, birds, small pets, cages, and daily care supplies.</p>
+              <h3 class="benefit-item__title">Multi-Category Pet Store</h3>
+              <p class="benefit-item__text">Aquarium fish, tanks, bowls, birds, small pets, cages, and everyday supplies in one place.</p>
             </div>
             <div class="benefit-item">
               <span class="benefit-item__num">02</span>
-              <h3 class="benefit-item__title">Individual Size &amp; Variety Cards</h3>
-              <p class="benefit-item__text">Every fish species, food variety, bowl size, tank dimension, and cage size listed clearly.</p>
+              <h3 class="benefit-item__title">Clear Size &amp; Variety Listings</h3>
+              <p class="benefit-item__text">Every fish variety, food type, bowl size, tank dimension, and cage size listed individually.</p>
             </div>
             <div class="benefit-item">
               <span class="benefit-item__num">03</span>
-              <h3 class="benefit-item__title">Direct WhatsApp Ordering</h3>
-              <p class="benefit-item__text">Build your cart and send your formatted item list to our store desk to review and confirm.</p>
+              <h3 class="benefit-item__title">Direct WhatsApp Confirmation</h3>
+              <p class="benefit-item__text">Build your cart online and message our Bengaluru store desk to confirm availability before pickup.</p>
             </div>
-            <div class="benefit-item">
-              <span class="benefit-item__num">04</span>
-              <h3 class="benefit-item__title">In-Store Guidance</h3>
-              <p class="benefit-item__text">Speak directly with our team for live availability, tank setup, and enclosure pairing.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 9. Store Location with Real Google Maps -->
+      <section class="section section--white" id="contact-us" aria-labelledby="home-contact-heading">
+        <div class="container">
+          <div class="contact-strip">
+            <div class="contact-strip__info">
+              <span class="eyebrow">Store Location</span>
+              <h2 id="home-contact-heading" class="section-title">Visit TP PET PARADISE in Bengaluru</h2>
+              <p class="contact-strip__address" data-store-location>
+                3rd B Cross Rd, Gokula Layout, Krishnarajapuram, Bengaluru, Karnataka 560036, India.
+              </p>
+              <p class="contact-strip__phone">
+                Phone: <a href="tel:+918277589096" data-store-phone>+91 82775 89096</a>
+              </p>
+            </div>
+            <div class="contact-strip__actions">
+              <a href="tel:+918277589096" class="btn btn--primary">Call +91 82775 89096</a>
+              <a href="https://wa.me/918277589096" class="btn btn--secondary" target="_blank" rel="noopener noreferrer">WhatsApp Us</a>
+            </div>
+          </div>
+
+          <div class="store-map-card store-map-card--spaced">
+            <div class="store-map-card__header">
+              <span class="store-map-card__pin" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                  <circle cx="12" cy="10" r="3" />
+                </svg>
+              </span>
+              <div>
+                <h3 class="store-map-card__title">TP PET PARADISE</h3>
+                <p class="store-map-card__subtitle">Gokula Layout, Krishnarajapuram, Bengaluru</p>
+              </div>
+            </div>
+
+            <div class="store-map-card__frame">
+              <iframe
+                id="tp-home-store-map"
+                title="TP PET PARADISE — 3rd B Cross Rd, Gokula Layout, Krishnarajapuram, Bengaluru"
+                src="https://www.google.com/maps?q=TP+PET+PARADISE,+3rd+B+Cross+Rd,+Gokula+Layout,+Krishnarajapuram,+Bengaluru,+Karnataka+560036&output=embed"
+                referrerpolicy="no-referrer-when-downgrade"
+                allowfullscreen
+              ></iframe>
+            </div>
+
+            <div class="store-map-card__footer">
+              <div class="store-map-card__addr">
+                <span class="store-map-card__addr-pin" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                    <circle cx="12" cy="10" r="3" />
+                  </svg>
+                </span>
+                <span>3rd B Cross Rd, Gokula Layout, Krishnarajapuram, Bengaluru, Karnataka 560036</span>
+              </div>
+              <a
+                href="https://www.google.com/maps/dir/?api=1&destination=TP+PET+PARADISE,+3rd+B+Cross+Rd,+Gokula+Layout,+Krishnarajapuram,+Bengaluru,+Karnataka+560036"
+                class="store-map-card__btn"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polygon points="3 11 22 2 13 21 11 13 3 11" />
+                </svg>
+                Get Directions
+              </a>
             </div>
           </div>
         </div>
       </section>
     </main>
 
-    <!-- Section G: Footer -->
+    <!-- 10. Professional Footer -->
     <footer class="site-footer">
       <div class="container">
         <div class="footer-grid">
@@ -352,7 +377,7 @@
             <h3 class="footer-heading">Quick Links</h3>
             <ul class="footer-links">
               <li><a href="/">Home</a></li>
-              <li><a href="/about">About Us</a></li>
+              <li><a href="/about">About</a></li>
               <li><a href="/contact">Contact</a></li>
               <li><a href="#" data-open-cart>Shopping Cart</a></li>
             </ul>
@@ -361,10 +386,10 @@
           <div>
             <h3 class="footer-heading">Contact Information</h3>
             <ul class="footer-links">
-              <li><span data-store-hours>Monday – Sunday, 10:00 AM – 8:30 PM</span></li>
-              <li><span data-store-phone>+91 98765 43210</span></li>
-              <li><a href="mailto:hello@tppetparadise.in" data-store-email>hello@tppetparadise.in</a></li>
-              <li><a href="/contact" data-whatsapp-direct>Order on WhatsApp →</a></li>
+              <li><span data-store-location>3rd B Cross Rd, Gokula Layout, Krishnarajapuram, Bengaluru, Karnataka 560036, India.</span></li>
+              <li><a href="tel:+918277589096" data-store-phone>+91 82775 89096</a></li>
+              <li><a href="https://wa.me/918277589096" target="_blank" rel="noopener noreferrer">Chat on WhatsApp →</a></li>
+              <li><a href="https://www.google.com/maps/search/?api=1&query=3rd+B+Cross+Rd,+Gokula+Layout,+Krishnarajapuram,+Bengaluru,+Karnataka+560036,+India" target="_blank" rel="noopener noreferrer" data-maps-url>View on Google Maps →</a></li>
             </ul>
           </div>
         </div>
